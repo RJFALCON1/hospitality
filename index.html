@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospitality Over Everything</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400..800,100&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, playful: a fine-dining tasting menu with a sense of fun
+   IDEA the printed menu and the dining room at night: courses served in order, gold foil on heavy stock
+   PICTURE a slow WebGL pour of wine and reduction with gold light moving through it
+   COLOUR cobalt and sky blue lead, with saffron, tomato, butter, mint, peach
+   TYPE Fraunces soft (display, italics for course names) + Manrope
+   LAYOUT centred hero with menu card beneath; courses as full-width bands with wide margins; one column on phones */
+:root{color-scheme:light;--paper:#ffe7a3;--blush:#cfe6ff;--sage:#bfead2;--champ:#ffc7a6;--deepgold:#c2410c;--claret:#1f4fd1;--tomato:#ff5a36;--sky:#7cc6ff;--wine:#2a0911;--aub:#170d16;--forest:#0f211b;--ivory:#f3ece2;--gold:#cdb27a;--gold2:#e9d6a6;--blush:#cfe6ff;--ink:#1d0b10;--white:#f8f3ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff5ea;color:var(--ink);font:300 16.5px/1.75 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+a{color:inherit}
+strong,b{font-weight:600}
+.band{padding-block:clamp(72px,10vw,150px);padding-inline:max(6vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.course{display:flex;align-items:center;justify-content:center;gap:16px;font-family:Fraunces,serif;font-style:italic;font-size:22px;color:var(--deepgold);margin:0 0 22px}
+.course::before,.course::after{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 28px;border-radius:999px;border:2px solid var(--claret);color:var(--claret);text-decoration:none;font-weight:500;font-size:14.5px;letter-spacing:.02em;transition:background .3s,color .3s}
+.btn:hover{background:var(--claret);color:var(--white);border-color:var(--claret)}
+.btn.solid{background:var(--claret);color:var(--white);border-color:var(--claret)}
+.btn.solid:hover{background:#163a9e}
+.hero .btn{color:var(--white);border-color:var(--gold2)}
+.hero .btn.solid{background:#fff1c2;color:var(--ink);border-color:#fff1c2}
+.hero .btn:hover{background:var(--white);color:var(--ink)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+.cite{font-size:13px;opacity:.65}
+.prose{max-width:66ch;margin:0 auto;text-align:left;font-size:17px}
+.prose p{margin:0 0 18px}
+.prose h3{font-size:clamp(26px,2.6vw,34px);margin:0 0 12px}
+.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);text-align:left}
+.twocol h3{font-size:clamp(24px,2.4vw,30px);margin:0 0 10px}
+.twocol p{margin:0 0 14px;font-size:16px}
+@media(max-width:760px){.twocol{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<style>
+nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:14px max(6vw,16px);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid #8a6a2e33}
+nav .logo{font-family:Fraunces,serif;font-size:22px;font-style:italic;text-decoration:none;margin-right:auto;color:var(--claret)}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:14px}
+nav .links a{text-decoration:none;opacity:.8;padding:8px 0}
+nav .links a:hover{opacity:1;color:var(--claret)}
+nav .btn{min-height:40px;padding:8px 20px}
+@media(max-width:760px){nav .links{display:none}}
+</style>
+<nav aria-label="Main">
+  <!-- EDIT: site name -->
+  <a class="logo" href="#top">Hospitality Over Everything</a>
+  <div class="links">
+    <a href="#what">Hospitality</a>
+    <a href="#why">Why we ask</a>
+    <a href="#do">What can be done</a>
+    <a href="#results">Results</a>
+  </div>
+  <a class="btn" href="#do">Take the pledge</a>
+</nav>
+
+<!-- ============ 1. CALL TO ACTION (HERO) ============ -->
+<style>
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(90% 80% at 50% 30%,#7cc6ff,#2f6bff 50%,#14308f);text-align:center;color:var(--white)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 40%,#0000,#0b1f6b66 100%)}
+.hero .est{font-family:Fraunces,serif;font-style:italic;color:#fff1c2;font-size:20px;margin:0 0 18px}
+.hero h1{font-size:clamp(48px,8.5vw,118px);font-weight:700;max-width:12ch;margin:0 auto}
+.hero h1 em{font-style:italic}
+.hero p.lead{text-shadow:0 1px 12px #0b1f6b99;font-size:clamp(16.5px,1.5vw,19px);max-width:44ch;margin:26px auto 34px;opacity:.9}
+.hero .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.menucard{margin:clamp(48px,6vw,80px) auto 0;width:min(100%,460px);background:#fff5ea;color:var(--ink);padding:10px;border-radius:18px;box-shadow:0 30px 60px -30px #0b1f6bcc;transform:rotate(-2deg)}
+.menucard .in{border-radius:12px;border:2px solid var(--claret);outline:2px dashed var(--tomato);outline-offset:-6px;padding:30px clamp(20px,4vw,40px) 26px}
+.menucard h3{font-size:30px;font-style:italic}
+.menucard .sub{font-size:13px;opacity:.65;margin:4px 0 16px}
+.menucard ol{list-style:none;margin:0;padding:0;text-align:left}
+.menucard li{display:flex;gap:10px;align-items:baseline;padding:9px 0;font-size:15px}
+.menucard li span{font-family:Fraunces,serif;font-style:italic;font-size:18px;white-space:nowrap}
+.menucard li i{flex:1;border-bottom:1px dotted #1d0b1055;transform:translateY(-5px)}
+.menucard li a{text-decoration:none;font-weight:500;white-space:nowrap}
+.menucard li a:hover{color:#1f4fd1}
+.orn{display:block;margin:12px auto 0;width:90px;height:14px}
+</style>
+<header class="hero band" id="top">
+  <canvas id="pour" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="est">A tasting menu in four courses</p>
+    <!-- EDIT: headline + call to action -->
+    <h1>Don't cut the part they came for.</h1>
+    <p class="lead">Fine-dining restaurants are cutting service to survive rising costs. But hospitality is what makes a high price feel worth paying. This site is for the owners and managers making those decisions.</p>
+    <div class="ctas">
+      <a class="btn solid" href="#do">See the four-step plan</a>
+      <a class="btn" href="#why">Read the stories</a>
+    </div>
+    <aside class="menucard" aria-label="Tonight's menu">
+      <div class="in">
+        <h3>Tonight's Menu</h3>
+        <p class="sub">Served in order</p>
+        <ol>
+          <li><span>Appetizer</span><i></i><a href="#what">What is hospitality</a></li>
+          <li><span>Soup/Salad</span><i></i><a href="#why">Why we're asking</a></li>
+          <li><span>Entree</span><i></i><a href="#do">What can be done</a></li>
+          <li><span>Dessert</span><i></i><a href="#results">The results</a></li>
+        </ol>
+        <svg class="orn" viewBox="0 0 90 14" aria-hidden="true"><path d="M0 7h36M54 7h36" stroke="#1f4fd1" stroke-width="2"/><path d="M45 1l6 6-6 6-6-6z" fill="#ffb21a"/></svg>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<!-- ============ 2. WHAT IS HOSPITALITY ============ -->
+<style>
+.what{background:var(--paper);color:var(--ink)}
+.what .course{color:#8a6a2e}
+.what h2{font-size:clamp(38px,5vw,66px);max-width:17ch;margin:0 auto}
+.what .intro{max-width:58ch;margin:22px auto 64px;font-size:17.5px}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #8a6a2e55}
+.plate{padding:clamp(30px,4vw,56px) clamp(16px,3vw,48px);text-align:center}
+.plate+.plate{border-left:1px solid #8a6a2e55}
+.plate svg{width:150px;height:110px;margin-bottom:18px}
+.plate h3{font-size:36px;font-style:italic;margin-bottom:10px}
+.plate blockquote{margin:0 auto 14px;font-family:Fraunces,serif;font-size:24px;line-height:1.3;max-width:24ch}
+.plate p{margin:0 auto;font-size:15.5px;max-width:36ch;opacity:.85}
+@media(max-width:760px){.plates{grid-template-columns:1fr}.plate+.plate{border-left:0;border-top:1px solid #8a6a2e55}}
+</style>
+<section class="what band" id="what">
+  <div class="wrap center">
+    <p class="course">Appetizer</p>
+    <h2>What the heck are "hospitality" and "service?"</h2>
+    <!-- EDIT: intro -->
+    <p class="intro">Restaurateur Danny Meyer, known for founding Shake Shack, separates two words most people treat as the same thing and highlights the distinction between them.</p>
+    <div class="plates">
+      <div class="plate">
+        <svg viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="75" cy="70" rx="68" ry="30" fill="none" stroke="#1d0b10" stroke-width="1.2"/><ellipse cx="75" cy="68" rx="46" ry="19" fill="none" stroke="#8a6a2e" stroke-width="1"/><path d="M60 64c6-10 24-10 30 0" fill="none" stroke="#ff5a36" stroke-width="1.6"/><circle cx="75" cy="62" r="5" fill="#ff5a36"/><path d="M8 40v36M14 40v36M11 40v36" stroke="#1d0b10" stroke-width="1"/><path d="M138 40c6 6 6 16 0 22v14" fill="none" stroke="#1d0b10" stroke-width="1"/></svg>
+        <h3>Service</h3>
+        <blockquote>“the technical delivery of a product”</blockquote>
+        <p>The right dish, at the right table, at the right time. <span class="cite">(Meyer, qtd. in Carman)</span></p>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 150 110" aria-hidden="true"><path d="M20 88h110" stroke="#1d0b10" stroke-width="1.2"/><path d="M30 86a45 45 0 0 1 90 0" fill="none" stroke="#1d0b10" stroke-width="1.2"/><path d="M42 80a33 33 0 0 1 24-26" fill="none" stroke="#8a6a2e" stroke-width="1"/><circle cx="75" cy="36" r="4" fill="none" stroke="#1d0b10" stroke-width="1.2"/><path d="M112 22l4-8 4 8-4 8z M126 36l3-6 3 6-3 6z" fill="#cdb27a"/></svg>
+        <h3>Hospitality</h3>
+        <blockquote>“how the delivery of that product makes its recipient feel”</blockquote>
+        <p>Noticing a nervous first date and quietly making the night easier. <span class="cite">(Meyer, qtd. in Carman)</span></p>
+      </div>
+    </div>
+    <div class="prose" style="margin-top:64px">
+      <h3>Why the difference matters</h3>
+      <p>Will Guidara, who ran Eleven Madison Park when it was named the best restaurant in the world, argues that hospitality is what separates great restaurants from good ones (Guidara 8). That’s not just a feel-good idea. When diners pay fine-dining prices, they already expect great food and a beautiful room. Those things get them in the door, but they rarely surprise anyone.</p>
+      <p>Hospitality is different because it can change for every table. A survey of 226 fine-dining customers found that whether a meal beat diners’ expectations shaped their opinion afterward more than the opinion they walked in with, and that value “can be enhanced significantly despite higher prices” (Arora and Singer 100). Food, atmosphere, and price will always matter. Hospitality is what decides whether the whole package feels worth the money.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. WHY WE'RE ASKING ============ -->
+<style>
+.why{background:var(--blush)}
+.why h2{font-size:clamp(38px,5vw,66px);max-width:18ch;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:64px 0 90px;border-top:1px solid #8a6a2e55;border-bottom:1px solid #8a6a2e55}
+.stat{padding:36px clamp(12px,2.5vw,36px)}
+.stat+.stat{border-left:1px solid #8a6a2e55}
+.stat b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:clamp(56px,6.5vw,88px);line-height:1;color:var(--claret);white-space:nowrap}
+.stat:nth-child(2) b{color:#c2410c}.stat:nth-child(3) b{color:#0f766e}
+.stat p{margin:14px auto 8px;font-size:15.5px;max-width:30ch}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);text-align:left}
+.story{padding:clamp(30px,4vw,52px)}
+.story.robin{background:#fff5ea;color:var(--ink);border-radius:28px;outline:2px dashed var(--tomato);outline-offset:-10px}
+.story.uh{background:var(--claret);color:var(--white);border-radius:28px;outline:2px dashed #fff5ea88;outline-offset:-10px}
+.story .tag{font-family:Fraunces,serif;font-style:italic;font-size:19px;color:#8a6a2e}
+.story.uh .tag{color:#fff1c2}
+.story.lm{background:#fff5ea;color:var(--ink);border-radius:28px;outline:2px dashed var(--claret);outline-offset:-10px}
+@media(max-width:1000px) and (min-width:761px){.stories{grid-template-columns:repeat(2,minmax(0,1fr))}.story.lm{grid-column:1/-1}}
+.story h3{font-size:clamp(30px,3.2vw,42px);margin:8px 0 18px}
+.story p{margin:0 0 14px}
+.fill-in{border-radius:14px;border:2px dashed var(--deepgold);padding:18px 20px;font-size:15.5px;font-style:italic;color:#5b3a3f}
+@media(max-width:760px){.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid #8a6a2e55}.stories{grid-template-columns:1fr}}
+</style>
+<section class="why band" id="why">
+  <div class="wrap center">
+    <p class="course">Soup/Salad</p>
+    <h2>Restaurants are cutting the one thing diners remember.</h2>
+    <div class="prose" style="margin-top:28px">
+      <p>Running a restaurant has never been harder. Food and labor costs keep rising, fewer customers are coming in, and staff keep leaving. So owners are looking for things to cut, and service is often first. Some high-end restaurants now ask guests to order at a counter, even for dishes over $40 (Dizik). In Los Angeles, some Michelin-starred restaurants have dropped their tasting menus or switched to food that takes less labor just to stay open (Kremer).</p>
+    </div>
+    <div class="stats">
+      <!-- EDIT: stats + sources -->
+      <div class="stat"><b>42%</b><p>of restaurant operators said they weren't profitable in 2025.</p><span class="cite">National Restaurant Association, 2026</span></div>
+      <div class="stat"><b>46%</b><p>of short-staffed full-service operators said their service quality dropped.</p><span class="cite">NRA, Hiring &amp; Staffing Report 2026</span></div>
+      <div class="stat"><b>5.0%</b><p>monthly quit rate in accommodation and food services, more than double the 2.1% for all industries.</p><span class="cite">U.S. BLS, Sept. 2026</span></div>
+    </div>
+    <div class="twocol" style="margin-bottom:80px">
+      <div>
+        <h3>What cutting costs diners</h3>
+        <p>When full-service restaurants were short-staffed, 41% of operators said they lost sales (National Restaurant Association, <i>Research Insight</i>). Diners notice. When <i>New York Times</i> critic Pete Wells reviewed Per Se, it charged $325 for nine courses with service included. He described wine glasses left empty for whole courses and servers who “give you the feeling that you work for them.” His verdict on whether it was worth the money: “In and of itself, no” (Wells).</p>
+      </div>
+      <div>
+        <h3>What cutting costs workers</h3>
+        <p>Servers do what sociologist Arlie Hochschild calls “emotional labor”: managing their own feelings to give guests the right impression (7). A 2025 study of 134 fine-dining employees in the UK found this wears down their personal resources until they become emotionally exhausted (Giousmpasoglou et al.). Short staffing makes it worse, and exhausted workers quit. Replacing them is expensive: lost productivity alone made up over half the cost of replacing an employee (Hinkin and Tracey 14-21).</p>
+      </div>
+    </div>
+    <div class="stories">
+      <article class="story robin">
+        <span class="tag">Robin, San Francisco</span>
+        <!-- EDIT: Robin story title + text -->
+        <h3>A menu built around you</h3>
+        <p>At Robin, chef Adam Tortosa’s omakase spot in Hayes Valley, no menu is ever presented. Instead, the staff ask what your budget is and whether you have allergies, then build the meal around you (Michelin Guide).</p>
+        <p>The Michelin Guide sums it up: “Trust is the name of the game at Robin.” Before a single dish arrives, the guest already feels taken care of.</p>
+      </article>
+      <article class="story uh">
+        <span class="tag">Unreasonable Hospitality, New York</span>
+        <h3>A street-cart hot dog, plated like a course</h3>
+        <!-- EDIT: Guidara story -->
+        <p>At Eleven Madison Park, once named the best restaurant in the world, a table mentioned they had never tried a New York street-cart hot dog. Will Guidara's team went out, bought one, plated it, and served it as a course of the tasting menu (Guidara 123).</p>
+        
+      </article>
+      <article class="story lm">
+        <span class="tag">Little Mountain, Montecito</span>
+        <h3>A scoop of ice cream</h3>
+        <p>When critic Tejal Rao’s toddler fell and bumped her knee outside, the night was falling apart. Then a server came out with a tiny scoop of ice cream for her.</p>
+        <p>Rao writes that the gesture “made my night” as much as the food did, because good hospitality “is always more than a series of moves that happen at the table” (Rao).</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. WHAT CAN BE DONE ============ -->
+<style>
+.do{background:var(--sage)}
+.do h2{font-size:clamp(38px,5vw,66px);max-width:16ch;margin:0 auto}
+.meter{margin:30px auto 60px;max-width:360px;font-size:14.5px}
+.meter b{font-family:Fraunces,serif;font-weight:500;font-size:30px;color:var(--claret)}
+.meter .track{height:2px;background:#8a6a2e33;margin-top:12px}
+.meter .bar{height:100%;width:0;background:var(--claret);transition:width .6s}
+.steps{max-width:900px;margin:0 auto;text-align:left;border-top:1px solid #8a6a2e55}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:start;padding:30px 4px;border-bottom:1px solid #8a6a2e55;cursor:pointer}
+.step input{appearance:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--deepgold);margin:8px 0 0;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.step input:checked{background:var(--claret);border-color:var(--claret)}
+.step input:checked::after{content:"";width:7px;height:12px;border:solid var(--white);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.step h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:6px;transition:color .3s}
+.step:has(input:checked) h3{color:var(--claret)}
+.step p{margin:0;font-size:15.5px;opacity:.85;max-width:60ch}
+.step .cite{font-family:Fraunces,serif;font-style:italic;font-size:17px;white-space:nowrap;padding-top:10px;color:var(--deepgold)}
+.reset{display:block;margin:26px auto 0;background:none;border:0;color:var(--ink);opacity:.7;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px}
+@media(max-width:640px){.step{grid-template-columns:auto minmax(0,1fr)}.step .cite{grid-column:2;padding-top:0}}
+</style>
+<section class="do band" id="do">
+  <div class="wrap center">
+    <p class="course">Entree</p>
+    <h2>Four steps any owner can take.</h2>
+    <div class="prose" style="margin-top:24px"><p>If hospitality is worth protecting, the next question is how restaurants can afford it. These four steps don’t require a bigger budget, just a different way of spending it. Tick off the ones your restaurant already does.</p></div>
+    <div class="meter" aria-live="polite">
+      <b id="count">0 of 4</b> on your menu
+      <div class="track"><div class="bar" id="bar"></div></div>
+    </div>
+    <div class="steps" id="steps">
+      <!-- EDIT: the four steps -->
+      <label class="step"><input type="checkbox" id="s1"><div><h3>Train for attention, not scripts</h3><p>Most server training is about memorizing the menu and the order of service, but that doesn’t teach anyone how to notice a guest. Spend part of every training on reading the table. Is it a celebration or a business dinner? Do they want to chat or be left alone? Give servers clear standards, then trust their judgment.</p></div></label>
+      <label class="step"><input type="checkbox" id="s2"><div><h3>Build team support</h3><p>Great hospitality is almost never one person. It’s the busser who refills water before anyone asks and the server who knows a coworker has their back on a slammed night. Hold short pre-shift meetings, cross-train staff so they can cover for each other, and keep strong teams working together.</p></div></label>
+      <label class="step"><input type="checkbox" id="s3"><div><h3>Protect staff from burnout</h3><p>Being warm and attentive for an entire shift is exhausting, and burned-out servers can’t make anyone feel cared for. They also quit, and replacing them costs far more than keeping them. Pay experienced staff more, train managers to support their people, keep sections manageable, and make sure everyone gets real breaks.</p></div></label>
+      <label class="step"><input type="checkbox" id="s4"><div><h3>Budget for surprise</h3><p>Hospitality doesn’t have to be expensive. Run the rest of the restaurant tightly, then set aside a little for moments guests never see coming, like an anniversary dessert or a handwritten note with the check. They cost almost nothing, but they’re what guests remember and tell their friends about.</p></div></label>
+    </div>
+    <button class="reset" id="reset" type="button">Clear my menu</button>
+    <div class="twocol" style="margin-top:80px">
+      <div>
+        <h3>“But counter service saves money.”</h3>
+        <p>Some upscale restaurants say ordering at a counter lets them “run a leaner team, so everybody makes more money” (Dizik). That’s a real benefit for casual spots. But at least one Boston restaurant dropped the model after finding that mixing the two styles of service was “awkward for everyone” (Dizik). At fine-dining prices, diners expect to be taken care of, and keeping skilled workers can raise pay while lowering total labor costs (Hinkin and Tracey 21).</p>
+      </div>
+      <div>
+        <h3>“The food and the room matter more.”</h3>
+        <p>Some studies found the physical environment had the strongest effect on perceived value (Park 554; Ryu et al.). A beautiful room and great food are essential. But even Park ranks interactions with staff above the food (554), and Per Se shows that a famous chef’s food and a view of Central Park can’t save a meal when service fails. The room and the food set the stage. Hospitality decides how the night feels.</p>
+      </div>
+      <div>
+        <h3>“You can’t teach warmth.”</h3>
+        <p>Danny Meyer himself says “training for emotional skills is next to impossible” (qtd. in Carman). Hiring for warmth is smart. But research shows commitment to guests can be strengthened through training, team building, and careful hiring together (Susskind et al. 13). Hiring finds people with the right instincts. Training and support keep those instincts alive.</p>
+      </div>
+      <div>
+        <h3>Not an owner? Here’s what diners can do.</h3>
+        <p>When a server makes your night, say so: tell a manager, mention them by name in a review, and tip like it mattered. When you pick a restaurant for a special occasion, choose places known for treating their staff well. Owners pay attention to what guests reward.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. CONCLUSION & RESULTS ============ -->
+<style>
+.results{background:var(--champ)}
+.results h2{font-size:clamp(38px,5vw,66px);max-width:20ch;margin:0 auto}
+.results .lead{max-width:58ch;font-size:17.5px;margin:24px auto 64px;opacity:.9}
+.outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #8a6a2e55;border-bottom:1px solid #8a6a2e55}
+.out{padding:36px clamp(14px,2.5vw,36px)}
+.out+.out{border-left:1px solid #8a6a2e55}
+.out:nth-child(2) h3{color:#c2410c!important}.out:nth-child(3) h3{color:#1d6b47!important}
+.out h3{font-size:30px;font-style:italic;color:var(--claret);margin-bottom:10px}
+.out p{margin:0 auto;font-size:15.5px;max-width:30ch;opacity:.88}
+.close{margin-top:80px}
+.close q{display:block;font-family:Fraunces,serif;font-style:italic;font-size:clamp(28px,3.6vw,46px);line-height:1.2;max-width:24ch;margin:0 auto 32px}
+@media(max-width:760px){.outcomes{grid-template-columns:1fr}.out+.out{border-left:0;border-top:1px solid #8a6a2e55}}
+</style>
+<section class="results band" id="results">
+  <div class="wrap center">
+    <p class="course">Dessert</p>
+    <h2>What diners expect when they walk in. What they remember on the way out.</h2>
+    <!-- EDIT: conclusion -->
+    <p class="lead">Fine dining is going through a tough moment, and owners have every reason to look for savings. But cutting hospitality saves money in the short run while weakening the exact thing that makes diners feel a high price is worth paying. Food, atmosphere, and price will always matter, but diners already expect them. Hospitality is what goes beyond those expectations, and it only lasts when restaurants take care of the people giving it.</p>
+    <div class="outcomes">
+      <div class="out"><h3>For diners</h3><p>An experience that justifies the price. Exceeding expectations raises value even at high prices (Arora &amp; Singer 100).</p></div>
+      <div class="out"><h3>For owners</h3><p>Loyal guests and lower turnover costs, instead of losing sales every shift a server is missing. One sit-down operator estimated a missing server cost “7% to 8%” of sales per meal period (NRA, <i>Research Insight</i>).</p></div>
+      <div class="out"><h3>For workers</h3><p>A job that’s less exhausting and worth staying in, where, as one Rose’s Luxury server put it, “I can be myself” (qtd. in Carman).</p></div>
+    </div>
+    <div class="close">
+      <q>Restaurants and hospitals use the same word: hospitality.</q>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+footer{background:var(--claret);color:var(--white);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+footer h4{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:24px;margin:0 0 12px;color:var(--gold2)}
+footer p{margin:0;opacity:.8}
+footer ul{margin:0;padding-left:18px;opacity:.8;columns:2;column-gap:36px}
+footer li{break-inside:avoid;margin-bottom:6px}
+footer .ai-note{grid-column:1/-1;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);font-size:12px;opacity:.65}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}footer ul{columns:1}}
+</style>
+<footer class="band" style="padding-block:64px">
+  <div class="wrap">
+    <div>
+      <!-- EDIT: your name + contact -->
+      <h4>Hospitality Over Everything</h4>
+      <p>A public remediation project by Arjun Rajdev, University of Maryland.</p>
+    </div>
+    <div class="bib">
+      <h4>Bibliography</h4>
+      <ul>
+        <li>Arora, Raj, and Joe Singer. “Customer Satisfaction and Value as Drivers of Business Success for Fine Dining Restaurants.” <i>Services Marketing Quarterly</i>, vol. 28, no. 1, 2006, pp. 89–102, https://doi.org/10.1300/J396v28n01_05.</li>
+        <li>Carman, Tim. “Relaxed Style of Restaurant Service Blurs the Line between Staff and Customer.” <i>The Washington Post</i>, 13 Jan. 2015. <i>ProQuest</i>, https://www.proquest.com/blogs-podcasts-websites/relaxed-style-restaurant-service-blurs-line/docview/2274182458/se-2.</li>
+        <li>Dizik, Alina. “For These High-End Meals, Order at the Counter.” <i>The Wall Street Journal</i>, 22 May 2024. <i>ProQuest</i>, https://www.proquest.com/blogs-podcasts-websites/these-high-end-meals-order-at-counter-new/docview/3057509408/se-2.</li>
+        <li>“Forks.” <i>The Bear</i>, created by Christopher Storer, season 2, episode 7, FX Productions, 2023. <i>Hulu</i>.</li>
+        <li>Giousmpasoglou, Charalampos, et al. “Unmasking the Surface Acting and Emotional Exhaustion of Frontline Employees in UK’s Fine Dining Sector.” <i>International Journal of Spa and Wellness</i>, vol. 8, no. 2, 2025, pp. 137–54, https://doi.org/10.1080/24721735.2025.2469002.</li>
+        <li>Guidara, Will. <i>Unreasonable Hospitality: The Remarkable Power of Giving People More than They Expect</i>. Optimism Press, 2022.</li>
+        <li>Hinkin, Timothy R., and J. Bruce Tracey. “The Cost of Turnover: Putting a Price on the Learning Curve.” <i>Cornell Hotel and Restaurant Administration Quarterly</i>, vol. 41, no. 3, 2000, pp. 14–21.</li>
+        <li>Hochschild, Arlie Russell. <i>The Managed Heart: Commercialization of Human Feeling</i>. U of California P, 1983.</li>
+        <li>Kremer, Nina. “Fine Dining Restaurants in L.A. Are Rebranding to Stay Open.” <i>Los Angeles Magazine</i>, 25 Sept. 2026, https://lamag.com/dining/fine-dining-restaurants-in-l-a-are-rebranding-to-stay-open/.</li>
+        <li>National Restaurant Association. “Report: Sales to Hit $1.55T in 2026 despite Challenging Business Environment.” <i>National Restaurant Association</i>, 13 Feb. 2026, https://restaurant.org/education-and-resources/resource-library/report-sales-to-hit-$1-55t-in-2026-despite-challenging-business-environment/.</li>
+        <li>National Restaurant Association. <i>Research Insight: Hiring &amp; Staffing Report 2026</i>. Apr. 2026, https://go.restaurant.org/rs/078-ZLA-461/images/2026-Research-Insight_Hiring-and-Staffing.pdf.</li>
+        <li>Park, Min Hyuk. “Relationships among the Service Quality, Service Value, and Customer Satisfaction in a Fine Dining Restaurant.” <i>Journal of the Korean Society of Food Culture</i>, vol. 33, no. 6, 2018, pp. 550–57, https://doi.org/10.7318/KJFC/2018.33.6.550.</li>
+        <li>Rao, Tejal. “A Little Freakiness Is on the Menu in Montecito.” <i>The New York Times</i>, 15 Sept. 2026, https://www.nytimes.com/2026/09/15/dining/restaurant-review-little-mountain-california.html.</li>
+        <li>“Robin.” <i>MICHELIN Guide</i>, https://guide.michelin.com/en/california/san-francisco/restaurant/robin. Accessed 7 Dec. 2026.</li>
+        <li>Ryu, Kisang, et al. “The Influence of the Quality of the Physical Environment, Food, and Service on Restaurant Image, Customer Perceived Value, Customer Satisfaction, and Behavioral Intentions.” <i>International Journal of Contemporary Hospitality Management</i>, vol. 24, no. 2, 2012, pp. 200–23, https://doi.org/10.1108/09596111211206141.</li>
+        <li>Sontag, Elazar. “It’s Time to Retire the Restaurant Monologue.” <i>The Washington Post</i>, 22 Feb. 2026, p. E17. <i>ProQuest</i>, https://www.proquest.com/newspapers/time-retire-restauranl-monologue/docview/3307655665/se-2.</li>
+        <li>Susskind, Alex M., et al. “The Effects of Organizational Standards and Support Functions on Guest Service and Guest Satisfaction in Restaurants.” <i>Cornell Hospitality Report</i>, vol. 7, no. 8, 2007, https://ecommons.cornell.edu/entities/publication/c1ebba18-e170-4207-a10d-4acf45154bad.</li>
+        <li>Union Square Hospitality Group. “Extending Enlightened Hospitality.” <i>Union Square Hospitality Group</i>, https://www.ushg.com/about. Accessed 7 Dec. 2026.</li>
+        <li>U.S. Bureau of Labor Statistics. “Job Openings and Labor Turnover — September 2026.” <i>Economic News Release</i>, 3 Nov. 2026, https://www.bls.gov/news.release/archives/jolts_11032026.htm.</li>
+        <li>Wells, Pete. “At Thomas Keller’s Per Se, Slips and Stumbles.” <i>The New York Times</i>, 12 Jan. 2016, https://www.nytimes.com/2016/01/13/dining/pete-wells-per-se-review.html.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="ai-note">Disclaimer: AI was used to create the base website template and the opening animation. All other content, including the writing, research, and analysis, is student made.</p>
+  </div>
+</footer>
+
+<script>
+{
+  // ---------- WebGL "pour": wine and reduction with moving gold light ----------
+  const c = document.getElementById('pour');
+  const gl = c.getContext('webgl', {antialias:false});
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (gl) {
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision highp float;
+uniform vec2 r;uniform float t;uniform vec2 m;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(3.1,7.7);a*=.5;}return v;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/r.y;vec2 mm=m*vec2(r.x/r.y,1.);
+ float tt=t*.035;
+ vec2 q=vec2(fbm(uv*1.1+tt),fbm(uv*1.1-tt+5.2));
+ vec2 w=vec2(fbm(uv*1.3+1.8*q+vec2(1.7,9.2)+tt*1.5),fbm(uv*1.3+1.8*q+vec2(8.3,2.8)-tt));
+ float f=fbm(uv*1.2+2.2*w);
+ vec3 dark=vec3(.07,.18,.56),wine=vec3(.18,.42,1.),deep=vec3(.12,.30,.80),rose=vec3(.49,.78,1.),gold=vec3(1.,.80,.30);
+ vec3 col=mix(dark,deep,smoothstep(.2,.5,f));
+ col=mix(col,wine,smoothstep(.45,.7,f+.15*w.x));
+ col=mix(col,rose,smoothstep(.7,.92,f)*.55);
+ float band=smoothstep(.0,.02,abs(fract(f*5.+w.y*.6)-.5)-.47);
+ float light=exp(-length(uv-mm)*2.2);
+ col+=gold*band*(.10+.45*light);
+ col+=gold*.06*light;
+ gl_FragColor=vec4(col,1.);}`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr);
+    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'p');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uM = gl.getUniformLocation(pr, 'm');
+      let mx = .5, my = .65, tx = .5, ty = .65, visible = true;
+      const draw = time => {
+        mx += (tx - mx) * .03; my += (ty - my) * .03;
+        gl.uniform2f(uR, c.width, c.height);
+        gl.uniform1f(uT, time);
+        gl.uniform2f(uM, mx, my);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      };
+      const size = () => {
+        const s = Math.min(devicePixelRatio || 1, 1.5) * .6;
+        c.width = Math.max(1, c.clientWidth * s);
+        c.height = Math.max(1, c.clientHeight * s);
+        gl.viewport(0, 0, c.width, c.height);
+        if (still) draw(20);
+      };
+      const ro = new ResizeObserver(size);
+      ro.observe(c);
+      c.parentElement.addEventListener('pointermove', e => {
+        const rc = c.getBoundingClientRect();
+        tx = (e.clientX - rc.left) / rc.width; ty = 1 - (e.clientY - rc.top) / rc.height;
+      });
+      const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; });
+      io.observe(c);
+      size();
+      if (!still) {
+        const loop = ms => { if (visible) draw(ms / 1000); requestAnimationFrame(loop); };
+        requestAnimationFrame(loop);
+      }
+    }
+  }
+
+  // ---------- Pledge checklist ----------
+  const boxes = [...document.querySelectorAll('#steps input')];
+  const count = document.getElementById('count'), bar = document.getElementById('bar');
+  const KEY = 'hoe-pledge';
+  const update = () => {
+    const n = boxes.filter(x => x.checked).length;
+    count.textContent = n + ' of ' + boxes.length;
+    bar.style.width = (n / boxes.length * 100) + '%';
+    try { localStorage.setItem(KEY, JSON.stringify(boxes.map(x => x.checked))); } catch (e) {}
+  };
+  try { const saved = JSON.parse(localStorage.getItem(KEY) || '[]'); boxes.forEach((x, i) => x.checked = !!saved[i]); } catch (e) {}
+  boxes.forEach(x => x.addEventListener('change', update));
+  document.getElementById('reset').addEventListener('click', () => { boxes.forEach(x => x.checked = false); update(); });
+  update();
+}
+</script>
+</body>
+</html>
